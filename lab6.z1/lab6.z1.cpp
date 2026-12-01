@@ -1,6 +1,6 @@
 ﻿#include <iostream>
 #include <clocale> //для сетлокал
-#include <cmath>;
+#include <cmath>
 #include <iomanip>
 using namespace std;
 int main()
@@ -9,7 +9,11 @@ int main()
 	double xn, xk, dx, x;
 	cout <<" введите х нач х кон и шаг dx:";
 	cin >> xn >> xk >> dx;
-
+	// защита от бесконечного цикла
+	if (dx <= 0 || xn > xk) {
+		cout << "Ошибка: шаг должен быть больше 0, а x нач <= x кон.\n";
+		return 1;
+	}
 	cout << fixed << setprecision(3);
 	cout << "\n-------------------------------\n";
 	cout << "| " << setw(10) << "x" << " | " << setw(14) << "f(x)" << " |\n";
